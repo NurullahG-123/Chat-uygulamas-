@@ -1,6 +1,10 @@
-# Modern Chat Uygulaması
+# 💬 Modern Chat Uygulaması
 
 Bu proje, C# WPF kullanarak geliştirilmiş modern ve profesyonel bir karşılıklı chat uygulamasıdır. İki kullanıcının aynı host üzerinden konuşabilmesini sağlar.
+
+![.NET](https://img.shields.io/badge/.NET-8.0-blue)
+![WPF](https://img.shields.io/badge/WPF-Material%20Design-green)
+![License](https://img.shields.io/badge/License-MIT-yellow)
 
 ## Özellikler
 
