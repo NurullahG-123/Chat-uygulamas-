@@ -1,0 +1,102 @@
+<Window x:Class="ChatApp.ServerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        Title="Chat Sunucusu" 
+        Height="500" 
+        Width="600"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource MaterialDesignPaper}"
+        TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+        TextElement.FontWeight="Regular"
+        TextElement.FontSize="13"
+        TextOptions.TextFormattingMode="Ideal"
+        TextOptions.TextRenderingMode="Auto"
+        FontFamily="{DynamicResource MaterialDesignFont}">
+    
+    <Window.Resources>
+        <Style x:Key="ModernButton" TargetType="Button" BasedOn="{StaticResource MaterialDesignRaisedButton}">
+            <Setter Property="Margin" Value="8"/>
+            <Setter Property="Padding" Value="16,8"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+        
+        <Style x:Key="ModernTextBox" TargetType="TextBox" BasedOn="{StaticResource MaterialDesignOutlinedTextBox}">
+            <Setter Property="Margin" Value="8"/>
+            <Setter Property="FontSize" Value="14"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Başlık -->
+        <Border Grid.Row="0" Background="{DynamicResource MaterialDesignDarkBackground}" 
+                Padding="20,16" Margin="0,0,0,8">
+            <StackPanel Orientation="Horizontal">
+                <materialDesign:PackIcon Kind="Server" Width="32" Height="32" 
+                                       Foreground="{DynamicResource MaterialDesignDarkForeground}"/>
+                <TextBlock Text="Chat Sunucusu" 
+                         FontSize="24" FontWeight="Bold"
+                         Foreground="{DynamicResource MaterialDesignDarkForeground}"
+                         VerticalAlignment="Center" Margin="12,0,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Sunucu Logları -->
+        <ScrollViewer Grid.Row="1" x:Name="LogScrollViewer" 
+                      VerticalScrollBarVisibility="Auto"
+                      Margin="16,0,16,8"
+                      Background="{DynamicResource MaterialDesignCardBackground}"
+                      materialDesign:ShadowAssist.ShadowDepth="Depth2">
+            <ItemsControl x:Name="LogContainer">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Background="{DynamicResource MaterialDesignDivider}"
+                                CornerRadius="4" Margin="4,2">
+                            <TextBlock Text="{Binding}" 
+                                     Margin="8,4" 
+                                     FontSize="12"
+                                     TextWrapping="Wrap"/>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <!-- Kontrol Paneli -->
+        <Border Grid.Row="2" Background="{DynamicResource MaterialDesignCardBackground}"
+                Padding="16" Margin="16,0,16,16"
+                materialDesign:ShadowAssist.ShadowDepth="Depth1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                
+                <TextBlock Grid.Column="0" Text="Port:" VerticalAlignment="Center" 
+                          FontWeight="SemiBold" Margin="0,0,8,0"/>
+                
+                <TextBox x:Name="PortTextBox" Grid.Column="1"
+                        Text="8888" Width="100"
+                        Style="{StaticResource ModernTextBox}"/>
+                
+                <Button x:Name="StartStopButton" Grid.Column="3"
+                        Style="{StaticResource ModernButton}"
+                        Click="StartStopButton_Click">
+                    <StackPanel Orientation="Horizontal">
+                        <materialDesign:PackIcon Kind="Play" Width="16" Height="16" Margin="0,0,8,0"/>
+                        <TextBlock Text="Sunucuyu Başlat"/>
+                    </StackPanel>
+                </Button>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
